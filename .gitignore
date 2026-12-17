@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.log
+test_tau_*.png
+.DS_Store
+# large mediapipe models — user downloads on first run (see README)
+#models/*.task
+#models/*.tflite
+#src/models/*.task
+#src/models/*.tflite
