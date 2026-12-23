@@ -42,7 +42,7 @@ class Segmenter:
         
         steady = np.max(np.stack(self.history), axis=0); sh, sw = small.shape
         
-        k = max(3, int(round(sw * dilate_frac)) * 2 + 1)
+        k = max(3, min(25, int(round(sw * dilate_frac)) * 2 + 1))  # cap ~25px
         
         dil = cv2.dilate((steady > 0.25).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
         
@@ -91,11 +91,12 @@ class HandSeal:
         
         self.image = vision.HandLandmarker.create_from_options(replace(opts, running_mode=vision.RunningMode.IMAGE))
         
-        self.clock = _Clock(); self.next_retry = 0; self.last_hand_count = 0
+        self.clock = _Clock(); self.next_retry = 0; self.last_hand_count = 0; self.last_landmarks = []
     
     def __call__(self, image, ms, mask):
         hands = self.video.detect_for_video(image, self.clock(ms)).hand_landmarks
         self.last_hand_count = len(hands)
+        self.last_landmarks = hands
         if hands_touch_at_chest(hands, mask):
             return True
         if ms < self.next_retry:

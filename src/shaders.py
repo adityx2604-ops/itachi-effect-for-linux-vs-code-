@@ -1,4 +1,4 @@
-"""Auto-generated shader module."""
+"""Auto-generated shader module from extracted .glsl files."""
 
 QUAD_VS = r"""
 
@@ -301,6 +301,7 @@ void main() {
     // Ink front: the body darkens into crow-black plumage just before it
     // tears into birds, spreading in feathery streaks.
     float ink = clamp(1.0 - d / u_ink_lead, 0.0, 1.0);
+    ink *= smoothstep(0.0, 0.04, u_tau);
     float spread = smoothstep(0.0, 0.25, ink * 1.35 - nz.r * 0.9);
     // Overlapping feather scales (rows offset like real plumage).
     vec2 sp = px / (u_res.y * vec2(0.026, 0.036));
