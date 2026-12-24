@@ -1,7 +1,6 @@
 # ItachiCam 3D — Linux port
 
-3D crow substitution effect on webcam (ported from ItachiCam.exe).
-
+3D crow substitution effect on webcam
 ## run
     cd src
     python3 main.py --camera 0 --quality high
